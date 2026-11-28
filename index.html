@@ -83,7 +83,10 @@ var ALL=[];D.forEach(function(c,ci){c.i.forEach(function(x){ALL.push({en:x[0],fr
 var K={};try{K=JSON.parse(localStorage.getItem("ec_known")||"{}")}catch(e){}
 var T={};try{T=JSON.parse(localStorage.getItem("ec_tests")||"{}")}catch(e){}
 function save(){try{localStorage.setItem("ec_known",JSON.stringify(K))}catch(e){}}
-function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+var VO=[];function loadV(){try{VO=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})}catch(e){}}loadV();
+function best(){if(S.voice){var f=VO.filter(function(v){return v.name==S.voice})[0];if(f)return f}var pref=[/premium|enhanced|natural/i,/google us english/i,/samantha|ava|allison|aaron|daniel|karen/i,/en[-_]US/i];for(var i=0;i<pref.length;i++){var m=VO.filter(function(v){return pref[i].test(v.name+" "+v.lang)});if(m.length)return m[0]}return VO[0]}
+function say(t){try{speechSynthesis.cancel();setTimeout(function(){var u=new SpeechSynthesisUtterance(t),v=best();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=S.rate||.8;u.pitch=1;u.volume=1;speechSynthesis.speak(u)},80)}catch(e){}}
+function vbar(){var cur=S.voice||(best()||{}).name,r=S.rate||.8,o='<div class="card" style="padding:10px 14px"><div class="mut">🔊 Voix et vitesse (choisissez la voix la plus claire)</div><div class="btns" style="margin-top:6px"><select id="vsel" class="chip" style="max-width:100%">';VO.forEach(function(v){o+='<option value="'+v.name+'"'+(cur==v.name?' selected':'')+'>'+v.name+' ('+v.lang+')</option>'});o+='</select><select id="vrate" class="chip">';[[.65,"Très lent"],[.8,"Lent"],[1,"Normal"]].forEach(function(x){o+='<option value="'+x[0]+'"'+(r==x[0]?' selected':'')+'>'+x[1]+'</option>'});return o+'</select></div></div>'}
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function norm(s){return s.toLowerCase().replace(/[’']/g," ").replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean)}
 var $=function(i){return document.getElementById(i)};
@@ -95,7 +98,7 @@ function pool(c){return c==="all"?ALL.map(function(x,i){return i}):ALL.map(funct
 function render(){
  var t=tab();$("nav").innerHTML=TABS.map(function(x){return '<button class="'+(x[0]==t?'on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join("");
  var n=Object.keys(K).length;
- var h='<div class="mut">Progression : '+n+' / '+ALL.length+' expressions connues</div><div class="bar"><i style="width:'+(100*n/ALL.length)+'%"></i></div>';
+ var h=vbar()+'<div class="mut">Progression : '+n+' / '+ALL.length+' expressions connues</div><div class="bar"><i style="width:'+(100*n/ALL.length)+'%"></i></div>';
  if(t=="lecons")h+=lecons();else if(t=="cartes")h+=cartes();else if(t=="quiz")h+=quiz();else h+=parler();
  $("app").innerHTML=h}
 function lecons(){var out=chips(S.cat,"lc");
@@ -156,6 +159,8 @@ document.addEventListener("click",function(e){var b=e.target.closest("button,[da
  if(d.sn!==undefined){S.sp=null;S.show=false;render();return}
  if(d.mic!==undefined){mic();return}});
 window.addEventListener("hashchange",render);
+document.addEventListener("change",function(e){if(e.target.id=="vsel"){S.voice=e.target.value;say("Hello, good morning")}if(e.target.id=="vrate"){S.rate=Number(e.target.value);say("Hello, good morning")}});
+try{speechSynthesis.onvoiceschanged=function(){loadV();render()}}catch(e){}
 render();
 </script>
 </body>
