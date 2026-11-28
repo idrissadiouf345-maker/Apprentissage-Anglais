@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Coach – Apprendre l’anglais</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#667085;--pri:#2563eb;--pri2:#dbe7ff;--ok:#16a34a;--ko:#dc2626;--bd:#e3e6ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--card:#181d2e;--tx:#eef1f8;--mut:#9aa3b8;--pri:#6b9bff;--pri2:#23325c;--ok:#4ade80;--ko:#f87171;--bd:#2a3150;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1320;--card:#181d2e;--tx:#eef1f8;--mut:#9aa3b8;--pri:#6b9bff;--pri2:#23325c;--ok:#4ade80;--ko:#f87171;--bd:#2a3150;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:8px 0 2px}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+nav button,.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on,.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.chip{font-weight:500;padding:6px 12px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.rule{background:var(--pri2);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.95rem}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row .m{flex:1}
+.en{font-weight:700;font-size:1.05rem}
+.ph{color:var(--pri);font-size:.85rem}
+.fr{color:var(--mut)}
+.ib{border:1px solid var(--bd);background:var(--card);color:var(--tx);width:42px;height:42px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none}
+.ib.k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn{border:0;background:var(--pri);color:#fff;padding:12px 18px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:var(--pri2);color:var(--tx)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fc{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;gap:6px}
+.fc .en{font-size:1.6rem}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 20%,transparent)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.big{font-size:1.3rem;font-weight:700}
+.w-ok{color:var(--ok);font-weight:700}.w-ko{color:var(--ko);font-weight:700}
+.mut{color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🗣️ English Coach</h1>
+<p class="sub">Comprendre et s’exprimer en anglais, pas à pas. Pensé pour les francophones, avec le vocabulaire de l’informatique.</p>
+<nav id="nav"></nav>
+<main id="app"></main>
+<p class="mut" style="text-align:center;margin-top:24px">Astuce : appuyez sur 🔊 pour entendre la phrase, répétez-la à voix haute, 10 minutes par jour.</p>
+</div>
+<script>
+var D=[
+{t:"Salutations",e:"👋",r:"En anglais, <b>you</b> veut dire « tu » ET « vous ». Pas de différence formelle : <i>How are you?</i> marche avec tout le monde.",i:[
+["Hello","Bonjour / Salut","hé-lô"],["Good morning","Bonjour (le matin)","goud mor-ning"],["Good evening","Bonsoir","goud ive-ning"],["Goodbye","Au revoir","goud-baï"],["Please","S’il vous plaît","pliiz"],["Thank you","Merci","thank you"],["Sorry","Désolé","so-ri"],["Yes / No","Oui / Non","yès / nô"],["How are you?","Comment ça va ?","haou ar you"],["I am fine, thank you","Je vais bien, merci","aï am faïn, thank you"],["Nice to meet you","Enchanté","naïs tou mîte you"]]},
+{t:"Se présenter",e:"🙋",r:"<b>I am</b> = je suis. Pour le nom : <i>My name is…</i>. Pour dire d’où l’on vient : <i>I am from…</i>.",i:[
+["My name is Moussa","Je m’appelle Moussa","maï néïm iz Moussa"],["I am from Senegal","Je viens du Sénégal","aï am from Sé-né-gol"],["I live in Dakar","J’habite à Dakar","aï liv in Da-kar"],["I am a student","Je suis étudiant","aï am a stiou-dènt"],["I study at UNIPRO","J’étudie à l’UNIPRO","aï sta-di at iou-ni-prô"],["I am learning English","J’apprends l’anglais","aï am leur-ning ing-lich"],["I don’t understand","Je ne comprends pas","aï dôn-t eun-der-stand"],["Can you repeat, please?","Pouvez-vous répéter ?","kan you ri-pite pliiz"],["Speak slowly, please","Parlez lentement, s’il vous plaît","spik slô-li pliiz"],["What does this mean?","Qu’est-ce que ça veut dire ?","wot daz dis mine"]]},
+{t:"Grammaire de base",e:"🧩",r:"<b>Présent simple</b> : sujet + verbe. À la 3e personne, on ajoute <b>-s</b> (<i>he works</i>). Question : <b>Do/Does</b> + sujet + verbe. Négation : <b>don’t/doesn’t</b> + verbe.",i:[
+["I am","Je suis","aï am"],["You are","Tu es / Vous êtes","you ar"],["He is / She is","Il est / Elle est","hi iz / chi iz"],["We are","Nous sommes","wi ar"],["I have","J’ai","aï hav"],["I don’t have","Je n’ai pas","aï dôn-t hav"],["I can","Je peux / Je sais","aï kan"],["I want to learn","Je veux apprendre","aï wont tou leurn"],["I need help","J’ai besoin d’aide","aï nid help"],["Do you speak English?","Parlez-vous anglais ?","dou you spik ing-lich"],["She works every day","Elle travaille tous les jours","chi works év-ri dé"],["I worked yesterday","J’ai travaillé hier (passé : -ed)","aï workt yès-ter-dé"]]},
+{t:"Informatique",e:"💻",r:"Beaucoup de mots tech sont déjà connus. Attention à la prononciation : <i>data</i> = « dé-ta », <i>Java</i> = « djava ».",i:[
+["Code","Code","kôd"],["Bug","Bogue","beug"],["Website","Site web","wèb-saït"],["Database","Base de données","dé-ta-béïs"],["Server","Serveur","sœr-vœr"],["Developer","Développeur","di-vé-lo-per"],["Password","Mot de passe","pass-weurd"],["File","Fichier","faïl"],["Network","Réseau","nèt-weurk"],["Software","Logiciel","softe-wèr"],["I am a developer","Je suis développeur","aï am a di-vé-lo-per"],["I write code every day","J’écris du code tous les jours","aï raït kôd év-ri dé"],["The website is not working","Le site ne fonctionne pas","dé wèb-saït iz not wor-king"],["I fixed the bug","J’ai corrigé le bogue","aï fixt dé beug"],["I need to update the database","Je dois mettre à jour la base de données","aï nid tou eup-déït dé dé-ta-béïs"]]},
+{t:"Au travail",e:"💼",r:"Pour être poli : <b>Could you…?</b> (pourriez-vous) et <b>Would you…?</b>. <b>I will</b> = je vais / je ferai (futur simple).",i:[
+["Can we schedule a meeting?","On peut planifier une réunion ?","kan wi skè-djoul a mi-ting"],["I will send you an email","Je vais vous envoyer un e-mail","aï wil sènd you an i-méïl"],["Could you help me?","Pourriez-vous m’aider ?","koud you help mi"],["I agree","Je suis d’accord","aï a-gri"],["I have a question","J’ai une question","aï hav a kwès-tchon"],["Let me explain","Laissez-moi expliquer","lèt mi ik-spléïn"],["The deadline is Friday","La date limite est vendredi","dé dèd-laïn iz fraï-dé"],["Good job!","Bon travail !","goud djob"],["I am sorry, I am late","Désolé, je suis en retard","aï am so-ri, aï am léït"]]},
+{t:"Comprendre les anglophones",e:"👂",r:"Les anglophones parlent vite et raccourcissent : <i>gonna</i> = going to, <i>wanna</i> = want to. Ces phrases vous sauvent quand vous ne comprenez pas.",i:[["Pardon?","Pardon ? (je n’ai pas entendu)","par-d’n"],["I didn’t catch that","Je n’ai pas saisi","aï di-d’nt katch dat"],["Could you say that again?","Pouvez-vous le redire ?","koud you sé dat a-guèn"],["What do you mean?","Que voulez-vous dire ?","wot dou you mine"],["Excuse me","Excusez-moi","ik-skiouz mi"],["No problem","Pas de souci","nô pro-blèm"],["You are welcome","De rien","you ar wèl-keum"],["What’s up?","Quoi de neuf ?","wots eup"],["See you later","À plus tard","si you lé-ter"],["Take care","Prenez soin de vous","téïk kèr"],["I am gonna go","Je vais y aller (oral)","aï am go-na gô"]]},
+{t:"Questions utiles",e:"❓",r:"Mots-clés : <b>Who</b> (qui), <b>What</b> (quoi), <b>Where</b> (où), <b>When</b> (quand), <b>Why</b> (pourquoi), <b>How</b> (comment). On les place au début : <i>Where do you live?</i>",i:[["What is your name?","Comment vous appelez-vous ?","wot iz yor néïm"],["Where are you from?","D’où venez-vous ?","wèr ar you from"],["What do you do?","Que faites-vous dans la vie ?","wot dou you dou"],["How old are you?","Quel âge avez-vous ?","haou ôld ar you"],["Why?","Pourquoi ?","waï"],["When does it start?","Quand ça commence ?","wèn daz it start"],["Who is that?","Qui est-ce ?","hou iz dat"],["How much is it?","Combien ça coûte ?","haou meutch iz it"],["How do you say this in English?","Comment dit-on ça en anglais ?","haou dou you sé dis in ing-lich"],["Where is the toilet?","Où sont les toilettes ?","wèr iz dé toï-lèt"]]},
+{t:"Conversation du quotidien",e:"💬",r:"<b>I like</b> = j’aime, <b>I love</b> = j’adore. <b>Me too</b> = moi aussi. Réagir : <i>Really?</i> <i>That’s great!</i>",i:[["I like football","J’aime le football","aï laïk foutbol"],["I love music","J’adore la musique","aï lov miou-zik"],["I don’t like it","Je n’aime pas ça","aï dôn-t laïk it"],["Me too","Moi aussi","mi tou"],["Really?","Vraiment ?","ri-li"],["That is great!","C’est super !","dat iz gréït"],["I think so","Je pense que oui","aï think sô"],["Maybe","Peut-être","méï-bi"],["Let’s go!","Allons-y !","lèts gô"],["I have two brothers","J’ai deux frères","aï hav tou bro-dèrz"],["It is a pleasure","C’est un plaisir","it iz a plè-jeur"]]},
+{t:"Nombres, jours, heure",e:"🔢",r:"<b>It is</b> + heure : <i>It is three o’clock</i>. Les jours prennent une majuscule. <b>-teen</b> (13…19) et <b>-ty</b> (30…90) : écoutez bien la différence.",i:[["One, two, three","Un, deux, trois","wonne, tou, thri"],["Four, five, six","Quatre, cinq, six","for, faïv, siks"],["Seven, eight, nine, ten","Sept, huit, neuf, dix","sé-v’n, éït, naïn, tèn"],["Fifteen / Fifty","Quinze / Cinquante","fif-tine / fif-ti"],["One hundred","Cent","wonne heun-drèd"],["Monday, Tuesday, Wednesday","Lundi, mardi, mercredi","mon-dé, tiouz-dé, wènz-dé"],["Thursday, Friday","Jeudi, vendredi","theurz-dé, fraï-dé"],["Saturday, Sunday","Samedi, dimanche","sa-teur-dé, seun-dé"],["What time is it?","Quelle heure est-il ?","wot taïm iz it"],["It is half past three","Il est trois heures et demie","it iz haf past thri"],["Today, tomorrow, yesterday","Aujourd’hui, demain, hier","tou-dé, tou-mo-rô, yès-ter-dé"]]},
+{t:"Grammaire : passé et futur",e:"⏳",r:"<b>Passé</b> : verbe + -ed (<i>worked</i>) ou forme irrégulière (<i>go → went</i>). <b>Futur</b> : <b>will</b> + verbe, ou <b>going to</b> pour un projet. <b>Have been</b> + -ing : action qui dure depuis un moment.",i:[["I was at home","J’étais à la maison","aï woz at hôm"],["I went to school","Je suis allé à l’école","aï wènt tou skoul"],["I saw him yesterday","Je l’ai vu hier","aï so him yès-ter-dé"],["I did not know","Je ne savais pas","aï did not nô"],["I will call you","Je vous appellerai","aï wil kol you"],["I am going to study tonight","Je vais étudier ce soir","aï am gô-ing tou sta-di tou-naït"],["I have been learning English for one month","J’apprends l’anglais depuis un mois","aï hav bin leur-ning ing-lich for wonne meunth"],["There is a problem","Il y a un problème","dèr iz a pro-blèm"],["There are two options","Il y a deux options","dèr ar tou op-chonz"],["Because it is important","Parce que c’est important","bi-koz it iz im-por-t’nt"]]},
+{t:"Verbes courants",e:"🏃",r:"Apprenez ces verbes en priorité : ils couvrent la majorité des phrases de tous les jours.",i:[["To go","Aller","tou gô"],["To come","Venir","tou keum"],["To make","Faire (fabriquer)","tou méïk"],["To do","Faire (agir)","tou dou"],["To take","Prendre","tou téïk"],["To give","Donner","tou guiv"],["To see","Voir","tou si"],["To know","Savoir / connaître","tou nô"],["To think","Penser","tou think"],["To ask","Demander","tou ask"],["To use","Utiliser","tou iouz"],["To work","Travailler","tou weurk"]]},
+{t:"Restaurant et courses",e:"🍽️",r:"Pour demander poliment : <b>I would like…</b> (je voudrais). <b>Can I have…?</b> marche aussi partout.",i:[["I would like some water","Je voudrais de l’eau","aï woud laïk seum wo-ter"],["Can I have the menu?","Puis-je avoir la carte ?","kan aï hav dé mè-niou"],["I am hungry","J’ai faim","aï am heun-gri"],["The bill, please","L’addition, s’il vous plaît","dé bil pliiz"],["Do you have this in a bigger size?","Avez-vous ça en plus grand ?","dou you hav dis in a bi-guer saïz"],["It is too expensive","C’est trop cher","it iz tou ik-spèn-siv"],["Can I pay by card?","Puis-je payer par carte ?","kan aï péï baï kard"],["I am just looking","Je regarde seulement","aï am djeust lou-king"],["Keep the change","Gardez la monnaie","kip dé tchéïndj"]]},
+{t:"Se déplacer",e:"🧭",r:"Directions : <b>left</b> (gauche), <b>right</b> (droite), <b>straight</b> (tout droit). <i>How do I get to…?</i> = comment aller à… ?",i:[["I am lost","Je suis perdu","aï am lost"],["How do I get to the airport?","Comment aller à l’aéroport ?","haou dou aï guèt tou di èr-port"],["Turn left","Tournez à gauche","teurn lèft"],["Turn right","Tournez à droite","teurn raït"],["Go straight","Allez tout droit","gô stréït"],["Is it far?","C’est loin ?","iz it far"],["Where is the bus stop?","Où est l’arrêt de bus ?","wèr iz dé beus stop"],["I need a taxi","J’ai besoin d’un taxi","aï nid a tak-si"],["Next to the bank","À côté de la banque","nèkst tou dé bank"]]},
+{t:"Santé et urgences",e:"🚑",r:"<b>It hurts</b> = ça fait mal. Pour dire où : <i>My head hurts</i>. En urgence, dites <b>Help!</b> et <b>Call an ambulance!</b>",i:[["I do not feel well","Je ne me sens pas bien","aï dou not fil wèl"],["I need a doctor","J’ai besoin d’un médecin","aï nid a dok-teur"],["My head hurts","J’ai mal à la tête","maï hèd heurts"],["I have a fever","J’ai de la fièvre","aï hav a fi-veur"],["I am allergic to peanuts","Je suis allergique aux arachides","aï am a-leur-djik tou pi-neutz"],["Where is the pharmacy?","Où est la pharmacie ?","wèr iz dé far-ma-si"],["Help!","À l’aide !","hèlp"],["Call an ambulance!","Appelez une ambulance !","kol an am-biou-lance"]]},
+{t:"Émotions et opinions",e:"😊",r:"<b>I think that…</b> (je pense que), <b>In my opinion…</b> (à mon avis). Pour nuancer : <i>I agree</i>, <i>I disagree</i>, <i>It depends</i>.",i:[["I am happy","Je suis content","aï am ha-pi"],["I am tired","Je suis fatigué","aï am taïrd"],["I am worried","Je suis inquiet","aï am weu-rid"],["I am excited","Je suis enthousiaste","aï am ik-saï-tid"],["I think that it is a good idea","Je pense que c’est une bonne idée","aï think dat it iz a goud aï-di-a"],["In my opinion","À mon avis","in maï o-pi-nion"],["I disagree","Je ne suis pas d’accord","aï di-sa-gri"],["It depends","Ça dépend","it di-pèndz"],["It is difficult but interesting","C’est difficile mais intéressant","it iz di-fi-keult beut in-treu-sting"]]},
+{t:"E-mails et candidatures",e:"✉️",r:"Un e-mail pro : <b>Dear</b> (cher) → <b>I am writing to…</b> → <b>Best regards</b>. Soyez clair, poli et court.",i:[["Dear Sir or Madam","Madame, Monsieur","dir seur or ma-dame"],["I am writing to ask about…","Je vous écris pour me renseigner sur…","aï am raï-ting tou ask a-baout"],["Please find attached my CV","Veuillez trouver mon CV ci-joint","pliiz faïnd a-tatcht maï si-vi"],["I would like to apply for this position","Je souhaite postuler à ce poste","aï woud laïk tou a-plaï for dis po-zi-chon"],["Thank you for your reply","Merci pour votre réponse","thank you for yor ri-plaï"],["I look forward to hearing from you","J’attends votre réponse avec impatience","aï louk for-weurd tou hi-ring from you"],["Best regards","Cordialement","bèst ri-gardz"],["Sorry for the late reply","Désolé pour ma réponse tardive","so-ri for dé léït ri-plaï"]]},
+{t:"Informatique et entretien",e:"🧑‍💻",r:"En entretien : parlez de votre <b>experience</b>, vos <b>skills</b> et ce que vous cherchez. Phrase modèle : <i>I work with…</i>",i:[["I work with JavaScript and Python","Je travaille avec JavaScript et Python","aï weurk wid dja-va-skript and païthon"],["I build web applications","Je construis des applications web","aï bild wèb a-pli-kéï-chonz"],["I am looking for an internship","Je cherche un stage","aï am lou-king for an in-teurn-chip"],["I have two years of experience","J’ai deux ans d’expérience","aï hav tou yirz of ik-spi-ri-ens"],["My strengths are teamwork and learning fast","Mes forces : travail d’équipe et apprendre vite","maï strèngths ar tim-weurk and leur-ning fast"],["Frontend and backend","Partie visible et partie serveur","freunt-end and bak-end"],["I deployed the app to the cloud","J’ai déployé l’app dans le cloud","aï di-ploïd di ap tou dé klaoud"],["Please review my pull request","Veuillez relire ma demande de fusion","pliiz ri-viou maï poul ri-kwèst"],["The API returns an error","L’API renvoie une erreur","di éï-pi-aï ri-teurnz an è-reur"],["This is open source","C’est open source","dis iz ô-p’n sors"]]},
+{t:"Grammaire : mots de base",e:"🔤",r:"<b>a</b> devant une consonne, <b>an</b> devant une voyelle. Pluriel : ajoutez <b>-s</b>. Possessifs : <b>my, your, his, her, our, their</b> (ils ne changent pas selon le nom).",i:[["A book and an apple","Un livre et une pomme","a bouk and an a-p’l"],["The computer is new","L’ordinateur est neuf","dé kom-piou-teur iz niou"],["Two computers","Deux ordinateurs","tou kom-piou-teurz"],["This is my phone","C’est mon téléphone","dis iz maï fône"],["That is your book","C’est ton livre","dat iz yor bouk"],["Our teacher is nice","Notre professeur est gentil","aouar ti-tcheur iz naïs"],["Their house is big","Leur maison est grande","dèr haous iz big"],["I do not have any money","Je n’ai pas d’argent","aï dou not hav è-ni meu-ni"],["Some people speak English","Certaines personnes parlent anglais","seum pi-p’l spik ing-lich"],["He likes it","Il aime ça","hi laïks it"]]},
+{t:"Prépositions et liaison",e:"🔗",r:"<b>in</b> (dans, ville), <b>on</b> (sur), <b>at</b> (à, heure). Liaisons : <b>and</b> (et), <b>but</b> (mais), <b>so</b> (donc), <b>because</b> (parce que).",i:[["The book is on the table","Le livre est sur la table","dé bouk iz on dé té-b’l"],["I am in Dakar","Je suis à Dakar","aï am in Da-kar"],["I wake up at seven","Je me lève à sept heures","aï wéïk eup at sè-v’n"],["I work with my friend","Je travaille avec mon ami","aï weurk wid maï frènd"],["Go to the office","Va au bureau","gô tou di o-fis"],["I like coffee but I prefer tea","J’aime le café mais je préfère le thé","aï laïk ko-fi beut aï pri-feur ti"],["I was tired so I slept","J’étais fatigué donc j’ai dormi","aï woz taïrd sô aï slèpt"],["First, then, finally","D’abord, ensuite, enfin","feurst, dèn, faï-na-li"],["If you want, I can help","Si tu veux, je peux aider","if you wont aï kan help"],["I am waiting for you","Je t’attends","aï am wé-ting for you"]]}
+];
+var ALL=[];D.forEach(function(c,ci){c.i.forEach(function(x){ALL.push({en:x[0],fr:x[1],ph:x[2],c:ci})})});
+var K={};try{K=JSON.parse(localStorage.getItem("ec_known")||"{}")}catch(e){}
+var T={};try{T=JSON.parse(localStorage.getItem("ec_tests")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("ec_known",JSON.stringify(K))}catch(e){}}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return s.toLowerCase().replace(/[’']/g," ").replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean)}
+var $=function(i){return document.getElementById(i)};
+var TABS=[["lecons","📖 Leçons"],["cartes","🃏 Cartes"],["quiz","🎯 Quiz"],["parler","🎤 Parler"]];
+var S={cat:0,deck:[],di:0,flip:false,q:null,sp:null,spi:0};
+function tab(){var h=location.hash.slice(1);return TABS.some(function(t){return t[0]==h})?h:"lecons"}
+function chips(sel,fn){return '<div class="chips">'+[["all","Tout"]].concat(D.map(function(c,i){return [i,c.e+" "+c.t]})).map(function(x){return '<button class="chip'+(String(sel)==String(x[0])?' on':'')+'" data-'+fn+'="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
+function pool(c){return c==="all"?ALL.map(function(x,i){return i}):ALL.map(function(x,i){return i}).filter(function(i){return ALL[i].c==c})}
+function render(){
+ var t=tab();$("nav").innerHTML=TABS.map(function(x){return '<button class="'+(x[0]==t?'on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join("");
+ var n=Object.keys(K).length;
+ var h='<div class="mut">Progression : '+n+' / '+ALL.length+' expressions connues</div><div class="bar"><i style="width:'+(100*n/ALL.length)+'%"></i></div>';
+ if(t=="lecons")h+=lecons();else if(t=="cartes")h+=cartes();else if(t=="quiz")h+=quiz();else h+=parler();
+ $("app").innerHTML=h}
+function lecons(){var out=chips(S.cat,"lc");
+ var cs=S.cat==="all"?D.map(function(c,i){return i}):[Number(S.cat)];
+ cs.forEach(function(ci){var c=D[ci];out+='<div class="card"><div class="big">'+c.e+' '+c.t+'</div><div class="rule" style="margin-top:10px">'+c.r+'</div>';
+  ALL.forEach(function(x,i){if(x.c!=ci)return;out+='<div class="row"><button class="ib" data-say="'+i+'" aria-label="Écouter">🔊</button><div class="m"><div class="en">'+x.en+'</div><div class="ph">['+x.ph+']</div><div class="fr">'+x.fr+'</div></div><button class="ib'+(K[i]?' k':'')+'" data-k="'+i+'" aria-label="Je connais">✓</button></div>'});
+  out+='<div class="btns"><button class="btn" data-tt="'+ci+'">🎯 Test de validation</button></div>'+(T[ci]!==undefined?'<div class="mut" style="margin-top:6px">Meilleur score : '+T[ci]+' %'+(T[ci]>=80?' ✅ validé':'')+'</div>':'')+'</div>'});return out}
+function cartes(){var out=chips(S.cat,"cc");
+ if(!S.deck.length||S.deckCat!==S.cat){S.deck=sh(pool(S.cat));S.di=0;S.flip=false;S.deckCat=S.cat}
+ var x=ALL[S.deck[S.di]];
+ out+='<div class="card fc" data-flip="1"><div class="mut">Carte '+(S.di+1)+' / '+S.deck.length+' · touchez pour retourner</div>';
+ out+=S.flip?'<div class="en">'+x.en+'</div><div class="ph">['+x.ph+']</div>':'<div class="en" style="font-size:1.3rem">'+x.fr+'</div><div class="mut">Comment dit-on cela en anglais ?</div>';
+ out+='</div><div class="btns"><button class="btn g" data-say="'+S.deck[S.di]+'">🔊 Écouter</button><button class="btn g" data-nx="0">À revoir</button><button class="btn" data-nx="1">Je sais ✓</button></div>';return out}
+function newQ(th){var b=ALL.map(function(x,i){return i});if(th!==undefined)b=b.filter(function(i){return ALL[i].c==th});S.q={qs:sh(b).slice(0,10),i:0,s:0,a:null,dir:Math.random()<.5,th:th,miss:[]}}
+function result(q){if(q.th===undefined)return null;var p=Math.round(100*q.s/q.qs.length),ok=p>=80;
+if(!q.saved){q.saved=1;T[q.th]=Math.max(T[q.th]||0,p);try{localStorage.setItem("ec_tests",JSON.stringify(T))}catch(e){}}
+var o='<div class="card"><div class="mut">Test : '+D[q.th].t+'</div><div class="big">'+q.s+' / '+q.qs.length+' ('+p+' %)</div><p>'+(ok?'✅ Notion validée ! Passez au thème suivant.':'📚 Pas encore validé (80 % requis). Revoyez les points ci-dessous, puis refaites le test.')+'</p>';
+if(q.miss.length){o+='<div class="rule">À revoir :</div>';q.miss.forEach(function(i){o+='<div class="row"><button class="ib" data-say="'+i+'">🔊</button><div class="m"><div class="en">'+ALL[i].en+'</div><div class="fr">'+ALL[i].fr+'</div></div></div>'})}
+return o+'<div class="btns"><button class="btn" data-tt="'+q.th+'">Refaire le test</button><button class="btn g" data-rv="'+q.th+'">Revoir la leçon</button></div></div>'}
+function quiz(){if(!S.q)newQ();var q=S.q;
+ if(q.i>=q.qs.length){var rs=result(q);if(rs)return rs;return '<div class="card"><div class="big">Score : '+q.s+' / '+q.qs.length+'</div><p>'+(q.s>=8?'Excellent ! 🎉':q.s>=5?'Bien, continuez ! 💪':'Courage, refaites les leçons puis réessayez.')+'</p><div class="btns"><button class="btn" data-qr="1">Rejouer</button></div></div>'}
+ var x=ALL[q.qs[q.i]];if(!q.o){var w=sh(ALL.map(function(y,i){return i}).filter(function(i){return i!=q.qs[q.i]})).slice(0,3);q.o=sh(w.concat([q.qs[q.i]]))}
+ var out='<div class="card"><div class="mut">Question '+(q.i+1)+' / '+q.qs.length+'</div><div class="big" style="margin:8px 0">'+(q.dir?x.en:x.fr)+'</div>'+(q.dir?'<button class="ib" data-say="'+q.qs[q.i]+'">🔊</button>':'');
+ q.o.forEach(function(i){var cl="opt";if(q.a!==null){if(i==q.qs[q.i])cl+=" ok";else if(i==q.a)cl+=" ko"}out+='<button class="'+cl+'" data-qa="'+i+'">'+(q.dir?ALL[i].fr:ALL[i].en)+'</button>'});
+ out+=q.a!==null?'<div class="btns"><button class="btn" data-qn="1">Suivant →</button></div>':'';return out+'</div>'}
+function parler(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var cand=ALL.map(function(x,i){return i}).filter(function(i){return ALL[i].en.indexOf("/")<0});
+ if(S.sp===null)S.sp=cand[Math.floor(Math.random()*cand.length)];
+ var x=ALL[S.sp];
+ var out='<div class="card"><div class="mut">Dites en anglais :</div><div class="big" style="margin:6px 0">'+x.fr+'</div>';
+ out+='<div id="ans" class="mut" style="min-height:48px">'+(S.show?'<span class="en">'+x.en+'</span><br><span class="ph">['+x.ph+']</span>':'')+'</div><div id="res"></div>';
+ out+='<div class="btns">'+(SR?'<button class="btn" data-mic="1">🎤 Parler</button>':'')+'<button class="btn g" data-show="1">👁 Voir la réponse</button><button class="btn g" data-say="'+S.sp+'">🔊 Écouter</button><button class="btn g" data-sn="1">Autre phrase</button></div>';
+ if(!SR)out+='<p class="mut">La reconnaissance vocale n’est pas disponible sur ce navigateur (essayez Chrome ou Safari). Vous pouvez quand même écouter, répéter à voix haute et vous auto-évaluer.</p>';
+ return out+'</div>'}
+function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;var r=new SR();r.lang="en-US";r.interval=false;
+ $("res").innerHTML='<p class="mut">🎙️ Je vous écoute…</p>';
+ r.onresult=function(e){var said=norm(e.results[0][0].transcript),goal=norm(ALL[S.sp].en);
+  var h=goal.map(function(w){return '<span class="'+(said.indexOf(w)>=0?'w-ok':'w-ko')+'">'+w+'</span>'}).join(" ");
+  var ok=goal.filter(function(w){return said.indexOf(w)>=0}).length,p=Math.round(100*ok/goal.length);
+  $("res").innerHTML='<p>Vous avez dit : « '+e.results[0][0].transcript+' »</p><p>'+h+'</p><p class="big">'+p+' % '+(p==100?'🎉 Parfait !':p>=60?'👍 Presque !':'💪 Réessayez')+'</p>';
+  if(p==100){var i=S.sp;K[i]=1;save()}};
+ r.onerror=function(){$("res").innerHTML='<p class="mut">Je n’ai pas entendu. Vérifiez l’accès au micro et réessayez.</p>'};
+ try{r.start()}catch(e){}}
+document.addEventListener("click",function(e){var b=e.target.closest("button,[data-flip]");if(!b)return;var d=b.dataset;
+ if(d.t!==undefined){location.hash=d.t;return}
+ if(d.lc!==undefined){S.cat=d.lc;render();return}
+ if(d.cc!==undefined){S.cat=d.cc;render();return}
+ if(d.say!==undefined){say(ALL[d.say].en);return}
+ if(d.k!==undefined){if(K[d.k])delete K[d.k];else K[d.k]=1;save();render();return}
+ if(d.flip!==undefined){S.flip=!S.flip;if(S.flip)say(ALL[S.deck[S.di]].en);render();return}
+ if(d.nx!==undefined){var i=S.deck[S.di];if(d.nx=="1"){K[i]=1}else delete K[i];save();S.di=(S.di+1)%S.deck.length;S.flip=false;render();return}
+ if(d.qa!==undefined){if(S.q.a!==null)return;S.q.a=Number(d.qa);if(S.q.a==S.q.qs[S.q.i]){S.q.s++}else{S.q.miss.push(S.q.qs[S.q.i])}render();return}
+ if(d.qn!==undefined){S.q.i++;S.q.a=null;S.q.o=null;S.q.dir=Math.random()<.5;render();return}
+ if(d.qr!==undefined){newQ();render();return}
+ if(d.tt!==undefined){newQ(Number(d.tt));location.hash="quiz";render();window.scrollTo(0,0);return}
+ if(d.rv!==undefined){S.cat=d.rv;location.hash="lecons";render();window.scrollTo(0,0);return}
+ if(d.show!==undefined){S.show=true;render();return}
+ if(d.sn!==undefined){S.sp=null;S.show=false;render();return}
+ if(d.mic!==undefined){mic();return}});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
